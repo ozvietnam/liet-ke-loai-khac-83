@@ -32,7 +32,7 @@ for (const p of phans) {
   tongMuc += muc.size;
   const f = `ket-qua/phan-${p}.jsonl`;
   if (!fs.existsSync(f)) { loi.push(`chưa có ${f}`); continue; }
-  const da = new Set();
+  const da = new Set(); const lyDoPB = new Map();
   for (const [i, r] of doc(f).entries()) {
     const o = `${f} dòng ${i + 1} (${r.id})`; const m = muc.get(r.id);
     if (!m) { loi.push(`${o}: id không thuộc phần ${p} trong muc.jsonl`); continue; }
@@ -45,6 +45,8 @@ for (const p of phans) {
     for (const [j, h] of (r.hang || []).entries()) kiemHang(`${o} hàng ${j + 1}`, h, m);
     if (r.phanBien !== undefined) {
       const pb = r.phanBien || {};
+      const kh = String(pb.lyDo || "").slice(0, 80); lyDoPB.set(kh, (lyDoPB.get(kh) || 0) + 1);
+      if (String(pb.lyDo || "").length < 60) loi.push(`${o}: phanBien.lyDo quá ngắn — nêu cụ thể hàng nào, anh em nào đã soát`);
       if (!dong(pb.nguoiPhanBien)) loi.push(`${o}: phanBien.nguoiPhanBien phải là gemini-4-<dòng>-high`);
       else if (dong(pb.nguoiPhanBien) === dong(r.moHinh)) loi.push(`${o}: người phản biện phải khác dòng người soạn`);
       if (!["GIU", "SUA"].includes(pb.ketLuan)) loi.push(`${o}: phanBien.ketLuan phải là GIU hoặc SUA`);
@@ -61,6 +63,7 @@ for (const p of phans) {
       if (r.phanBien === undefined) loi.push(`${o}: chưa có phanBien thì chưa chốt`);
     }
   }
+  for (const [kh, n] of lyDoPB) if (n > 2) loi.push(`${f}: ${n} dòng phanBien dùng chung một lyDo ("${kh.slice(0, 50)}…") — phản biện phải viết riêng từng dòng, nêu hàng và anh em cụ thể`);
   tongDa += da.size;
 }
 console.log(`phần ${phans.join(",")}: ${tongDa}/${tongMuc} mục, ${loi.length} lỗi`);

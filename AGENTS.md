@@ -27,7 +27,7 @@ Việc của bạn: với MỖI dòng của phần được giao, liệt kê 2�
 `node kiem.mjs N` (N = phần được giao) tới 0 lỗi và đủ mục. Làm theo thứ tự `muc.jsonl`, ghi dần, mỗi 10 mục chạy cổng một lần. Hết lượt thì tự tiếp. Xong ghi HẾT HÀNG CHỜ.
 
 ## Vòng phản biện (khi QT giao)
-Người phản biện phải chạy DÒNG mô hình khác người soạn. Thêm vào mỗi dòng khối `"phanBien":{"nguoiPhanBien":"gemini-4-<dòng>-high","ketLuan":"GIU"|"SUA","lyDo":"…","boHang":[{"ten":"<trùng tên hàng>","lyDo":"…"}],"hangThem":[<như hang>]}`. Không sửa trường cũ.
+Người phản biện phải chạy DÒNG mô hình khác người soạn. Thêm vào mỗi dòng khối `"phanBien":{"nguoiPhanBien":"gemini-4-<dòng>-high","ketLuan":"GIU"|"SUA","lyDo":"…","boHang":[{"ten":"<trùng tên hàng>","lyDo":"…"}],"hangThem":[<như hang>]}`. Không sửa trường cũ. `lyDo` phải viết riêng cho từng dòng (≥ 60 ký tự, nêu hàng và anh em cụ thể đã soát); cổng chặn khi hơn 2 dòng dùng chung một lý do.
 
 ## Vòng chốt (khi QT giao)
 Người soạn (cùng DÒNG mô hình với `moHinh`) đọc lại các dòng có phanBien.ketLuan = SUA và thêm `"chotNguoiDoc":{"nguoiChot":"gemini-4-<dòng>-high","dongYPhanBien":true|false,"lyDo":"…"}`. Bác phản biện nếu hàng thêm/bỏ không có câu luật nguyên văn chống đỡ. Dòng GIU không cần chốt. Không sửa trường cũ.
